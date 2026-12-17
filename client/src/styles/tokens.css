@@ -1,0 +1,46 @@
+/**
+ * Design tokens — change colors, spacing and radius here once and the whole
+ * site updates. Breakpoints for media queries (CSS variables can't be used
+ * inside media queries): 1080px, 920px, 760px, 560px, 420px.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Brand colors */
+  --kfc-red: #e4002b;
+  --kfc-red-dark: #b80022;
+  --kfc-red-light: #ff3b5c;
+  --accent-soft: #ff8093;
+  --price: #ff6b81;
+
+  /* Surfaces & text */
+  --bg: #0b0b0b;
+  --surface: #151515;
+  --surface-2: #1e1e1e;
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #ffffff;
+  --text-soft: #d8d8d8;
+  --text-muted: #9a9a9a;
+
+  /* Feedback */
+  --success: #2ea043;
+  --success-text: #7ee0a1;
+  --danger: #ff5c73;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  /* Layout */
+  --container: 1280px;
+  --header-h: 72px;
+
+  /* Motion */
+  --transition: 0.2s ease;
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "KFC Gulberg",
+    "address": "Main Boulevard, Gulberg III",
+    "city": "Lahore",
+    "phone": "042-111-532-532",
+    "hours": "11:00 AM – 2:00 AM",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KFC+Gulberg+Lahore"
+  },
+  {
+    "name": "KFC Clifton",
+    "address": "Block 4, Clifton",
+    "city": "Karachi",
+    "phone": "021-111-532-532",
+    "hours": "11:00 AM – 2:00 AM",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KFC+Clifton+Karachi"
+  },
+  {
+    "name": "KFC Blue Area",
+    "address": "Jinnah Avenue, Blue Area",
+    "city": "Islamabad",
+    "phone": "051-111-532-532",
+    "hours": "11:00 AM – 1:00 AM",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KFC+Blue+Area+Islamabad"
+  },
+  {
+    "name": "KFC D Ground",
+    "address": "D Ground, People's Colony No. 1",
+    "city": "Faisalabad",
+    "phone": "041-111-532-532",
+    "hours": "11:00 AM – 1:00 AM",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KFC+D+Ground+Faisalabad"
+  }
+]

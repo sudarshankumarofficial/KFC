@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Krunch Burger",
+    "slug": "krunch-burger",
+    "description": "Krunch fillet, spicy mayo, lettuce, sandwiched between a sesame seed bun",
+    "price": 310,
+    "image": "/images/products/krunch-burger.png",
+    "categorySlugs": ["ala-carte-combos", "everyday-value"],
+    "isBestSeller": true,
+    "isDeal": false,
+    "badge": ""
+  },
+  {
+    "name": "Krunch Combo",
+    "slug": "krunch-combo",
+    "description": "1 Krunch burger + 1 Regular fries + 1 Regular drink",
+    "price": 590,
+    "image": "/images/products/krunch-combo.png",
+    "categorySlugs": ["everyday-value", "ala-carte-combos", "sides-drinks"],
+    "isBestSeller": true,
+    "isDeal": false,
+    "badge": ""
+  },
+  {
+    "name": "Chicken & Chips",
+    "slug": "chicken-and-chips",
+    "description": "2 pieces of Hot and Crispy Fried Chicken + Fries + Dinner roll + signature Vietnamese Sauce",
+    "price": 610,
+    "image": "/images/products/chicken-and-chips.png",
+    "categorySlugs": ["everyday-value", "sides-drinks"],
+    "isBestSeller": true,
+    "isDeal": false,
+    "badge": ""
+  },
+  {
+    "name": "Mighty Zinger",
+    "slug": "mighty-zinger",
+    "description": "Our signature Zinger but bigger! Double Zinger fillet with a combination of spicy and plain mayo, lettuce and cheese sandwiched between a sesame seed bun",
+    "price": 770,
+    "image": "/images/products/mighty-zinger.png",
+    "categorySlugs": ["ala-carte-combos"],
+    "isBestSeller": true,
+    "isDeal": false,
+    "badge": ""
+  },
+  {
+    "name": "Crispy Duo Box",
+    "slug": "crispy-duo-box",
+    "description": "Turn up the fun with 5 pcs Hot & Crispy Chicken + 1 Large fries + 2 Regular drinks",
+    "price": 1350,
+    "image": "/images/products/crispy-duo-box.png",
+    "categorySlugs": ["promotion", "sharing"],
+    "isBestSeller": false,
+    "isDeal": true,
+    "badge": "3 Dips"
+  },
+  {
+    "name": "Xtreme Duo Box",
+    "slug": "xtreme-duo-box",
+    "description": "The irresistible combo of 2 Signature Zingers + 2 pcs Hot & Crispy Chicken + 1 Large fries + 2 Regular drinks",
+    "price": 1560,
+    "image": "/images/products/xtreme-duo-box.png",
+    "categorySlugs": ["signature-boxes"],
+    "isBestSeller": false,
+    "isDeal": true,
+    "badge": "Meal"
+  },
+  {
+    "name": "Value Bucket",
+    "slug": "value-bucket",
+    "description": "Enjoy 9 pcs of our Signature Crispy Fried Chicken, hand-breaded in-house. Rs 50 from every bucket goes to the Mitao Bhook Foundation.",
+    "price": 2050,
+    "image": "/images/products/value-bucket.png",
+    "categorySlugs": ["sharing", "signature-boxes"],
+    "isBestSeller": false,
+    "isDeal": true,
+    "badge": "Best Seller"
+  },
+  {
+    "name": "Family Festival 3",
+    "slug": "family-festival-3",
+    "description": "An ultimate meal for the fam. It includes 4 Zinger burgers + 4 pieces Hot and Crispy Chicken + 2 Dinner rolls + 1.5 Liter drink",
+    "price": 2590,
+    "image": "/images/products/family-festival-3.png",
+    "categorySlugs": ["promotion", "sharing"],
+    "isBestSeller": false,
+    "isDeal": true,
+    "badge": "Sharing"
+  }
+]

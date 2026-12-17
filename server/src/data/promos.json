@@ -1,0 +1,20 @@
+[
+  {
+    "code": "WELCOME10",
+    "description": "10% off orders over Rs 1,000",
+    "discountType": "percent",
+    "value": 10,
+    "minOrder": 1000,
+    "active": true,
+    "expiresAt": null
+  },
+  {
+    "code": "FLAT200",
+    "description": "Rs 200 off orders over Rs 1,500",
+    "discountType": "fixed",
+    "value": 200,
+    "minOrder": 1500,
+    "active": true,
+    "expiresAt": null
+  }
+]

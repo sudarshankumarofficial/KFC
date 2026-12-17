@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Promotion",
+    "slug": "promotion",
+    "image": "/images/categories/promotion.png",
+    "order": 1
+  },
+  {
+    "name": "Everyday Value",
+    "slug": "everyday-value",
+    "image": "/images/categories/everyday-value.png",
+    "order": 2
+  },
+  {
+    "name": "Ala-Carte & Combos",
+    "slug": "ala-carte-combos",
+    "image": "/images/categories/ala-carte-combos.png",
+    "order": 3
+  },
+  {
+    "name": "Signature Boxes",
+    "slug": "signature-boxes",
+    "image": "/images/categories/signature-boxes.png",
+    "order": 4
+  },
+  {
+    "name": "Sharing",
+    "slug": "sharing",
+    "image": "/images/categories/sharing.png",
+    "order": 5
+  },
+  {
+    "name": "Sides & Drinks",
+    "slug": "sides-drinks",
+    "image": "/images/categories/sides-drinks.png",
+    "order": 6
+  }
+]
