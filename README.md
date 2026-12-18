@@ -59,7 +59,7 @@ Built as an educational project with **React (Vite)**, **Express**, **MongoDB**,
 KFC-Website/
 ├── api/
 │   └── index.js                 # Vercel serverless entry point (wraps the Express app)
-├── client/                      # React + Vite frontend (npm workspace)
+├── client/                      # React + Vite frontend
 │   ├── public/
 │   │   ├── images/              # Local logos, categories, products, hero
 │   │   └── favicon.svg
@@ -78,7 +78,7 @@ KFC-Website/
 │   ├── index.html
 │   └── vite.config.js           # Dev proxy /api -> http://localhost:5000
 │
-├── server/                      # Express + Mongoose API (npm workspace)
+├── server/                      # Express + Mongoose API
 │   ├── src/
 │   │   ├── config/              # env.js, constants.js, db.js
 │   │   ├── controllers/         # auth, product, catalog, order, admin
@@ -97,7 +97,7 @@ KFC-Website/
 ├── .editorconfig
 ├── .gitignore
 ├── .prettierrc.json
-├── package.json                 # npm workspaces + root dev scripts
+├── package.json                 # Root scripts + API dependencies for Vercel
 ├── vercel.json                  # Vercel build + routing (SPA + /api function)
 └── README.md
 ```
@@ -114,11 +114,11 @@ KFC-Website/
 
 ### 1. Install dependencies
 
-The repo uses npm workspaces, so one install covers the server, client and root tools:
+Install the root, server and client dependencies:
 
 ```bash
 # from the project root
-npm run install:all   # runs `npm install`
+npm run install:all   # runs npm install in root, server/ and client/
 ```
 
 ### 2. Configure environment variables
@@ -288,7 +288,7 @@ How it fits together:
    (Already imported? Open the project → **Settings → General**.)
 2. Set **Root Directory** to the repository root — leave it blank / `.` (not `client`,
    not `server`). Framework preset: **Other** (`vercel.json` sets `framework: null` and the
-   build settings: `npm run build`, output `client/dist`).
+   build settings: `npm --prefix client run build`, output `client/dist`).
 3. Under **Settings → Environment Variables**, add these for **Production** (and Preview if
    you use preview deployments):
 
@@ -309,9 +309,10 @@ How it fits together:
    - `CLIENT_URL` must be your final Vercel URL (or custom domain) without a trailing slash.
    - Vercel sets `NODE_ENV=production` automatically; you don't need to add it.
    - If the project previously had dashboard overrides for Framework Preset / Build Command /
-     Output Directory, clear them — `vercel.json` sets Framework = Other, build = `npm run build`,
-     output = `client/dist`, and install = `npm install --include=dev` (so Vite is installed even
-     if dev dependencies are skipped).
+     Output Directory, clear them — `vercel.json` sets Framework = Other,
+     build = `npm --prefix client run build`, output = `client/dist`, and install =
+     `npm install --include=dev && npm --prefix client install --include=dev` (so the serverless
+     function dependencies and Vite are both installed).
 4. **Redeploy** from the Deployments tab (environment variable changes only apply to new
    deployments).
 5. Verify:
