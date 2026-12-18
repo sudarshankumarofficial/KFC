@@ -16,6 +16,8 @@ import adminRoutes from './routes/adminRoutes.js';
 export function createApp() {
   const app = express();
 
+  // Hosted behind a proxy on Vercel/Render (correct client IP for rate limits).
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.use(
     cors({

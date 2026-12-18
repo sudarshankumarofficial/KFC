@@ -33,5 +33,7 @@ export const env = {
   freeDeliveryThreshold: numberFromEnv('FREE_DELIVERY_THRESHOLD', 1500),
 };
 
-export const isProduction = env.nodeEnv === 'production';
+// Vercel sets VERCEL=1 on every deployment, so cookies stay `secure` there
+// even if NODE_ENV is not set in the dashboard.
+export const isProduction = env.nodeEnv === 'production' || process.env.VERCEL === '1';
 export const useInMemoryDb = env.mongoUri === 'memory';

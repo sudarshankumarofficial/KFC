@@ -57,7 +57,9 @@ Built as an educational project with **React (Vite)**, **Express**, **MongoDB**,
 
 ```text
 KFC-Website/
-├── client/                      # React + Vite frontend
+├── api/
+│   └── index.js                 # Vercel serverless entry point (wraps the Express app)
+├── client/                      # React + Vite frontend (npm workspace)
 │   ├── public/
 │   │   ├── images/              # Local logos, categories, products, hero
 │   │   └── favicon.svg
@@ -76,7 +78,7 @@ KFC-Website/
 │   ├── index.html
 │   └── vite.config.js           # Dev proxy /api -> http://localhost:5000
 │
-├── server/                      # Express + Mongoose API
+├── server/                      # Express + Mongoose API (npm workspace)
 │   ├── src/
 │   │   ├── config/              # env.js, constants.js, db.js
 │   │   ├── controllers/         # auth, product, catalog, order, admin
@@ -86,15 +88,17 @@ KFC-Website/
 │   │   ├── routes/              # Express routers
 │   │   ├── utils/               # pricing, tokens, orderNumber, slugify, ApiError...
 │   │   ├── app.js               # Express app setup
+│   │   ├── bootstrap.js         # Shared connect + auto-seed step
 │   │   ├── seed.js              # Demo data seeder
-│   │   └── server.js            # Entry point (connect DB -> seed if empty -> listen)
+│   │   └── server.js            # Local entry point (connect DB -> seed if empty -> listen)
 │   ├── .env.example
 │   └── package.json
 │
 ├── .editorconfig
 ├── .gitignore
 ├── .prettierrc.json
-├── package.json                 # Root dev scripts
+├── package.json                 # npm workspaces + root dev scripts
+├── vercel.json                  # Vercel build + routing (SPA + /api function)
 └── README.md
 ```
 
@@ -110,9 +114,11 @@ KFC-Website/
 
 ### 1. Install dependencies
 
+The repo uses npm workspaces, so one install covers the server, client and root tools:
+
 ```bash
 # from the project root
-npm run install:all
+npm run install:all   # runs `npm install`
 ```
 
 ### 2. Configure environment variables
@@ -246,19 +252,80 @@ Cancellation: `placed → cancelled` (customer can cancel while still `placed`)
 
 ## Deployment Notes
 
-1. **Database:** create a free MongoDB Atlas cluster and copy its connection string into
-   `MONGO_URI` on your backend host.
-2. **Backend (Render / Railway / Fly.io):**
-   - Build/start command: `npm install && npm start` in `server/`
-   - Environment variables: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`,
-     `COOKIE_SAME_SITE`, admin credentials, fees
-   - Run `npm run seed` once if the database is empty (or let the server auto-seed)
-3. **Frontend (Vercel / Netlify / Cloudflare Pages):**
-   - Build command: `npm run build` in `client/`, output directory `client/dist`
-   - Set `VITE_API_URL=https://your-api-domain/api`
-   - If the API is on a different site, set `COOKIE_SAME_SITE=none` on the server and make
-     sure both sites use HTTPS (add a SPA rewrite to `index.html` for client-side routing).
-4. Never commit `.env` files; set secrets in your hosting provider's dashboard.
+The whole app — the React site **and** the Express API — deploys as **one Vercel project**,
+with [MongoDB Atlas](https://www.mongodb.com/atlas) (free tier) as the database. You do not
+need a separate backend host.
+
+How it fits together:
+
+- `vercel.json` builds the frontend (`npm run build` → `client/dist`) and serves it statically
+  (including `/images/*` from `client/public/images/`).
+- `/api/*` requests are rewritten to the serverless function `api/index.js`, which wraps the
+  same Express app used locally (`server/src/app.js`).
+- The client calls same-origin `/api` (no `VITE_API_URL` needed), so the browser sends
+  `GET /api/products`, `/images/products/...` from the same domain.
+- The API connects to Atlas, and **auto-seeds the demo menu / admin account on first request**
+  when the database is empty.
+
+> **Important:** `MONGO_URI=memory` only works locally. Vercel is serverless, so without a
+> real `MONGO_URI` (Atlas) the API returns `503` and the menu / Top Deals will have no products
+> or pictures. If your Vercel project was created earlier with **Root Directory = `client`**,
+> change it to the repository root (leave it empty / `.`) and redeploy — otherwise
+> `/api/*` and `vercel.json` are ignored.
+
+### 1. Database — MongoDB Atlas (free)
+
+1. Create a free cluster at <https://www.mongodb.com/atlas>.
+2. Add a database user (Database Access) and allow network access from `0.0.0.0/0`
+   (or your host's IPs).
+3. Copy the connection string, e.g.
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/kfc?retryWrites=true&w=majority`
+   (replace `USER` and `PASSWORD`).
+
+### 2. Vercel — one project for site + API
+
+1. Push this repository to GitHub, then in Vercel choose **Add New → Project** and import it.
+   (Already imported? Open the project → **Settings → General**.)
+2. Set **Root Directory** to the repository root — leave it blank / `.` (not `client`,
+   not `server`). Framework preset: **Other** (`vercel.json` sets `framework: null` and the
+   build settings: `npm run build`, output `client/dist`).
+3. Under **Settings → Environment Variables**, add these for **Production** (and Preview if
+   you use preview deployments):
+
+   ```env
+   MONGO_URI=mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/kfc?retryWrites=true&w=majority
+   JWT_SECRET=<long-random-string>
+   ADMIN_NAME=KFC Admin
+   ADMIN_EMAIL=you@example.com
+   ADMIN_PASSWORD=<strong-password>
+   CLIENT_URL=https://your-project.vercel.app
+   COOKIE_SAME_SITE=lax
+   DELIVERY_FEE=150
+   FREE_DELIVERY_THRESHOLD=1500
+   ```
+
+   - Do **not** set `VITE_API_URL` (the default `/api` is correct for same-origin Vercel).
+   - Do **not** set `MONGO_URI=memory`.
+   - `CLIENT_URL` must be your final Vercel URL (or custom domain) without a trailing slash.
+   - Vercel sets `NODE_ENV=production` automatically; you don't need to add it.
+   - If the project previously had dashboard overrides for Framework Preset / Build Command /
+     Output Directory, clear them — `vercel.json` sets Framework = Other, build = `npm run build`,
+     output = `client/dist`, and install = `npm install --include=dev` (so Vite is installed even
+     if dev dependencies are skipped).
+4. **Redeploy** from the Deployments tab (environment variable changes only apply to new
+   deployments).
+5. Verify:
+   - `https://your-project.vercel.app/api/health` → `{"status":"ok"}`
+   - `https://your-project.vercel.app/api/products` → list of products with `image` paths
+   - The home page, Menu and Top Deals show food pictures again.
+6. Log in as admin (header → Login) with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from step 3.
+
+`COOKIE_SAME_SITE=lax` is fine because the site and API share one domain. If you ever split
+the API onto a different domain (e.g. Render/Railway), set `CLIENT_URL` to the frontend URL,
+`VITE_API_URL=https://your-api-host/api` on the frontend, and `COOKIE_SAME_SITE=none` on the
+API.
+
+Never commit `.env` files; set secrets in the Vercel dashboard.
 
 ---
 

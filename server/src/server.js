@@ -1,20 +1,15 @@
 import { createApp } from './app.js';
-import { connectDB, disconnectDB } from './config/db.js';
+import { initializeDatabase } from './bootstrap.js';
+import { disconnectDB } from './config/db.js';
 import { env, useInMemoryDb } from './config/env.js';
-import { Category } from './models/Category.js';
-import { seedDatabase } from './seed.js';
 
 async function start() {
-  await connectDB();
+  const seeded = await initializeDatabase();
   if (useInMemoryDb) {
     console.log('Using in-memory MongoDB (data resets when the server stops).');
   }
-
-  // First run on an empty database? Fill it with the demo menu + admin account.
-  const categoryCount = await Category.countDocuments();
-  if (categoryCount === 0) {
-    console.log('Database is empty - seeding demo data...');
-    await seedDatabase();
+  if (seeded) {
+    console.log('Database was empty - seeded demo data.');
   }
 
   const app = createApp();
