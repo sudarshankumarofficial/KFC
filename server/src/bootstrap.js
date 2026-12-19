@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { connectDB } from './config/db.js';
+import { validateProductionEnv } from './config/env.js';
 import { Category } from './models/Category.js';
 import { seedDatabase } from './seed.js';
 
@@ -57,6 +58,7 @@ async function ensureSeeded() {
  * Used by both the local Express server and the Vercel serverless function.
  */
 export async function initializeDatabase() {
+  validateProductionEnv();
   await connectDB();
   return ensureSeeded();
 }

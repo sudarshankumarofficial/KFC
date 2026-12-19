@@ -306,7 +306,12 @@ How it fits together:
 
    - Do **not** set `VITE_API_URL` (the default `/api` is correct for same-origin Vercel).
    - Do **not** set `MONGO_URI=memory`.
-   - `CLIENT_URL` must be your final Vercel URL (or custom domain) without a trailing slash.
+   - `JWT_SECRET` must be at least 32 random characters; `ADMIN_EMAIL` and `ADMIN_PASSWORD` must not
+     be the development defaults (`admin@kfc.local` / `Admin@12345`).
+   - In production the API validates these settings before connecting and returns `503` with a
+     clear message listing any missing or insecure variables.
+   - `CLIENT_URL` must be your final Vercel URL (or custom domain) without a trailing slash. If it
+     is omitted on Vercel, the deployment's assigned Vercel URL is used automatically.
    - Vercel sets `NODE_ENV=production` automatically; you don't need to add it.
    - If the project previously had dashboard overrides for Framework Preset / Build Command /
      Output Directory, clear them — `vercel.json` sets Framework = Other,
