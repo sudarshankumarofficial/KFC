@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { fetchCategories, fetchProducts } from '../api/catalog.js';
 import { getErrorMessage } from '../api/client.js';
 import { EmptyState, SkeletonCards } from '../components/Feedback.jsx';
@@ -17,6 +17,7 @@ const SORT_OPTIONS = [
 
 export function Menu() {
   const { categorySlug } = useParams();
+  const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,11 +65,12 @@ export function Menu() {
   const heading = activeCategory ? activeCategory.name : 'Explore Menu';
   usePageTitle(activeCategory ? activeCategory.name : 'Menu');
 
-  const hasFilters = Boolean(debouncedSearch) || sort !== 'default';
+  const hasFilters = Boolean(debouncedSearch) || sort !== 'default' || Boolean(categorySlug);
 
   function clearFilters() {
     setSearch('');
     setSort('default');
+    if (categorySlug) navigate('/menu');
   }
 
   return (

@@ -45,8 +45,12 @@ export function TrackOrder() {
     event.preventDefault();
     const trimmed = orderNumber.trim().toUpperCase();
     setOrderNumber(trimmed);
-    setSearchParams(trimmed ? { order: trimmed } : {});
-    lookup(trimmed);
+    if (trimmed === initialOrder) {
+      // Same value doesn't change search params, so the URL effect won't rerun.
+      lookup(trimmed);
+    } else {
+      setSearchParams(trimmed ? { order: trimmed } : {});
+    }
   }
 
   return (

@@ -6,7 +6,7 @@
   "outputDirectory": "client/dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{server/src/data/**,server/src/**/*.js}"
+      "includeFiles": "server/src/**"
     }
   },
   "rewrites": [

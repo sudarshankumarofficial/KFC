@@ -3,11 +3,22 @@ import { createPortal } from 'react-dom';
 import { Link, NavLink } from 'react-router-dom';
 import { NAV_LINKS } from '../config/site.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 import { Icon } from './Icon.jsx';
 
 /** Slide-in navigation drawer opened from the hamburger button. */
 export function Sidebar({ open, onClose }) {
   const { user, logout } = useAuth();
+  const { addToast } = useToast();
+
+  async function handleLogout() {
+    try {
+      await logout();
+      addToast('Logged out successfully', 'info');
+    } catch {
+      addToast('Could not log out. Please try again.', 'error');
+    }
+  }
 
   useEffect(() => {
     if (!open) return undefined;
@@ -81,7 +92,7 @@ export function Sidebar({ open, onClose }) {
                 className="drawer__link drawer__link--button"
                 onClick={() => {
                   onClose();
-                  logout();
+                  handleLogout();
                 }}
               >
                 Logout

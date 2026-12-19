@@ -1,7 +1,9 @@
 import mongoose from 'mongoose';
 import { connectDB } from './config/db.js';
+import { ROLES } from './config/constants.js';
 import { validateProductionEnv } from './config/env.js';
 import { Category } from './models/Category.js';
+import { User } from './models/User.js';
 import { seedDatabase } from './seed.js';
 
 const SEED_LOCK_ID = 'seed';
@@ -16,8 +18,15 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * makes only one instance run the destructive seed while the others wait
  * for it to finish.
  */
+async function isDatabaseReady() {
+  if ((await Category.countDocuments()) === 0) return false;
+  // A previous seed may have crashed after inserting categories but before
+  // creating the admin account, so check for an admin too.
+  return Boolean(await User.exists({ role: ROLES.ADMIN }));
+}
+
 async function ensureSeeded() {
-  if ((await Category.countDocuments()) > 0) return false;
+  if (await isDatabaseReady()) return false;
 
   const locks = mongoose.connection.db.collection('_bootstrap_locks');
   const deadline = Date.now() + SEED_WAIT_MS;
@@ -39,7 +48,7 @@ async function ensureSeeded() {
     }
 
     try {
-      if ((await Category.countDocuments()) === 0) {
+      if (!(await isDatabaseReady())) {
         await seedDatabase();
         return true;
       }
