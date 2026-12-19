@@ -81,12 +81,6 @@ export function Sidebar({ open, onClose }) {
                 My Account
                 <Icon name="arrowRight" size={16} />
               </Link>
-              {user.role === 'admin' && (
-                <Link to="/admin" className="drawer__link" onClick={onClose}>
-                  Admin Panel
-                  <Icon name="arrowRight" size={16} />
-                </Link>
-              )}
               <button
                 type="button"
                 className="drawer__link drawer__link--button"

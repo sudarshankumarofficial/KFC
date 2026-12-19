@@ -9,7 +9,7 @@ import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { formatDate, formatPrice } from '../../utils/format.js';
 
 export function AdminDashboard() {
-  usePageTitle('Admin Dashboard');
+  usePageTitle('Admin Portal — Dashboard');
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -126,7 +126,7 @@ export function AdminDashboard() {
                 {stats.recentOrders.map((order) => (
                   <tr key={order._id}>
                     <td>
-                      <Link to={`/order/${order._id}`} className="table-link">
+                      <Link to={`/admin/orders/${order._id}`} className="table-link">
                         {order.orderNumber}
                       </Link>
                     </td>

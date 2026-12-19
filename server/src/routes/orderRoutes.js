@@ -7,7 +7,7 @@ import {
   getOrderById,
   trackOrder,
 } from '../controllers/orderController.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, requireCustomer } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 
 const router = Router();
@@ -15,9 +15,11 @@ const router = Router();
 // Public tracking route — must be declared before "/:id"
 router.get('/track/:orderNumber', trackOrder);
 
-router.post('/', requireAuth, validate(createOrderSchema), createOrder);
-router.get('/mine', requireAuth, getMyOrders);
-router.get('/:id', requireAuth, getOrderById);
-router.post('/:id/cancel', requireAuth, cancelOrder);
+// The remaining order routes are customer-only; admins manage orders via /api/admin.
+router.use(requireAuth, requireCustomer);
+router.post('/', validate(createOrderSchema), createOrder);
+router.get('/mine', getMyOrders);
+router.get('/:id', getOrderById);
+router.post('/:id/cancel', cancelOrder);
 
 export default router;

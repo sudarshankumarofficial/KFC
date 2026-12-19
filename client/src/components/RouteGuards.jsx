@@ -2,6 +2,17 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { PageLoader } from './Feedback.jsx';
 
+/**
+ * Wraps every customer-facing/storefront page. Admins only get the admin
+ * portal, so any attempt to open a public or customer route sends them back.
+ */
+export function StorefrontRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <PageLoader label="Loading..." />;
+  if (user?.role === 'admin') return <Navigate to="/admin" replace />;
+  return children;
+}
+
 /** Requires a logged-in user; otherwise sends to /login with a redirect back. */
 export function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -15,7 +26,7 @@ export function ProtectedRoute({ children }) {
   return children;
 }
 
-/** Requires an admin user. Non-admins are sent to the home page. */
+/** Requires an admin user. Non-admins are sent to the customer home page. */
 export function AdminRoute({ children }) {
   const { user, loading } = useAuth();
   const location = useLocation();

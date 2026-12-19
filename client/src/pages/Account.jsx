@@ -130,11 +130,6 @@ export function Account() {
           <p className="page-header__text">{user.email}</p>
         </div>
         <div className="page-header__actions">
-          {user.role === 'admin' && (
-            <Link to="/admin" className="btn btn--primary btn--sm">
-              <Icon name="dashboard" size={16} /> Admin Panel
-            </Link>
-          )}
           <button type="button" className="btn btn--outline btn--sm" onClick={handleLogout}>
             <Icon name="logout" size={16} /> Logout
           </button>

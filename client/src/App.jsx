@@ -1,6 +1,11 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
-import { AdminRoute, GuestOnlyRoute, ProtectedRoute } from './components/RouteGuards.jsx';
+import {
+  AdminRoute,
+  GuestOnlyRoute,
+  ProtectedRoute,
+  StorefrontRoute,
+} from './components/RouteGuards.jsx';
 import { About } from './pages/About.jsx';
 import { Account } from './pages/Account.jsx';
 import { CartPage } from './pages/CartPage.jsx';
@@ -18,13 +23,21 @@ import { Stores } from './pages/Stores.jsx';
 import { TrackOrder } from './pages/TrackOrder.jsx';
 import { AdminDashboard } from './pages/admin/AdminDashboard.jsx';
 import { AdminLayout } from './pages/admin/AdminLayout.jsx';
+import { AdminOrderDetail } from './pages/admin/AdminOrderDetail.jsx';
 import { AdminOrders } from './pages/admin/AdminOrders.jsx';
 import { AdminProducts } from './pages/admin/AdminProducts.jsx';
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      {/* Customer storefront + auth pages. Admins are redirected to /admin. */}
+      <Route
+        element={
+          <StorefrontRoute>
+            <Layout />
+          </StorefrontRoute>
+        }
+      >
         {/* Public pages */}
         <Route index element={<Home />} />
         <Route path="menu" element={<Menu />} />
@@ -81,21 +94,23 @@ export default function App() {
           }
         />
 
-        {/* Admin area */}
-        <Route
-          path="admin"
-          element={
-            <AdminRoute>
-              <AdminLayout />
-            </AdminRoute>
-          }
-        >
-          <Route index element={<AdminDashboard />} />
-          <Route path="products" element={<AdminProducts />} />
-          <Route path="orders" element={<AdminOrders />} />
-        </Route>
-
         <Route path="*" element={<NotFound />} />
+      </Route>
+
+      {/* Admin portal — separate shell with no storefront navigation. */}
+      <Route
+        path="admin"
+        element={
+          <AdminRoute>
+            <AdminLayout />
+          </AdminRoute>
+        }
+      >
+        <Route index element={<AdminDashboard />} />
+        <Route path="products" element={<AdminProducts />} />
+        <Route path="orders" element={<AdminOrders />} />
+        <Route path="orders/:id" element={<AdminOrderDetail />} />
+        <Route path="*" element={<Navigate to="/admin" replace />} />
       </Route>
     </Routes>
   );

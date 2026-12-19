@@ -3,6 +3,7 @@ import {
   createProduct,
   createProductSchema,
   deleteProduct,
+  getOrderDetails,
   getStats,
   listAllOrders,
   listAllProducts,
@@ -27,6 +28,7 @@ router.put('/products/:id', validate(updateProductSchema), updateProduct);
 router.delete('/products/:id', deleteProduct);
 
 router.get('/orders', listAllOrders);
+router.get('/orders/:id', getOrderDetails);
 router.patch('/orders/:id/status', validate(updateOrderStatusSchema), updateOrderStatus);
 
 export default router;

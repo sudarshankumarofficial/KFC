@@ -13,7 +13,7 @@ import { formatPrice } from '../../utils/format.js';
 import { ProductFormModal } from './ProductFormModal.jsx';
 
 export function AdminProducts() {
-  usePageTitle('Admin — Products');
+  usePageTitle('Admin Portal — Products');
   const { addToast } = useToast();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);

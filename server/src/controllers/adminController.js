@@ -168,6 +168,16 @@ export const listAllOrders = asyncHandler(async (req, res) => {
   res.json({ orders });
 });
 
+/** GET /api/admin/orders/:id */
+export const getOrderDetails = asyncHandler(async (req, res) => {
+  const order = await Order.findById(req.params.id)
+    .populate('user', 'name email phone')
+    .populate('store', 'name address city phone');
+
+  if (!order) throw new ApiError(404, 'Order not found');
+  res.json({ order });
+});
+
 /** PATCH /api/admin/orders/:id/status */
 export const updateOrderStatus = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);

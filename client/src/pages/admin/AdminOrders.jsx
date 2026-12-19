@@ -19,7 +19,7 @@ import {
 const STATUS_OPTIONS = Object.keys(ORDER_STATUS_LABELS);
 
 export function AdminOrders() {
-  usePageTitle('Admin — Orders');
+  usePageTitle('Admin Portal — Orders');
   const { addToast } = useToast();
   const [orders, setOrders] = useState([]);
   const [statusFilter, setStatusFilter] = useState('');
@@ -112,7 +112,7 @@ export function AdminOrders() {
                   return (
                     <tr key={order._id}>
                       <td>
-                        <Link to={`/order/${order._id}`} className="table-link">
+                        <Link to={`/admin/orders/${order._id}`} className="table-link">
                           {order.orderNumber}
                         </Link>
                         <span className="muted-text table-subtext">{formatDate(order.createdAt)}</span>

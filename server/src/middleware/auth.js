@@ -36,3 +36,11 @@ export function requireAdmin(req, _res, next) {
   }
   next();
 }
+
+/** Must run after requireAuth. Blocks admins from customer-only actions. */
+export function requireCustomer(req, _res, next) {
+  if (req.user?.role !== ROLES.CUSTOMER) {
+    return next(new ApiError(403, 'Admin accounts use the admin portal only'));
+  }
+  next();
+}
