@@ -36,7 +36,8 @@ export function Login() {
     try {
       const user = await login({ email: form.email.trim(), password: form.password });
       addToast(`Welcome back, ${user.name.split(' ')[0]}!`);
-      navigate(redirect, { replace: true });
+      const destination = user.role === 'admin' && redirect === '/' ? '/admin' : redirect;
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {

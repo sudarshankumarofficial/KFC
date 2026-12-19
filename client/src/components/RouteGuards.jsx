@@ -33,6 +33,6 @@ export function AdminRoute({ children }) {
 export function GuestOnlyRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) return <PageLoader label="Checking your session..." />;
-  if (user) return <Navigate to="/account" replace />;
+  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/account'} replace />;
   return children;
 }
