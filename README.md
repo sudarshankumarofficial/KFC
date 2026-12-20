@@ -23,9 +23,10 @@ Built as an educational project with **React (Vite)**, **Express**, **MongoDB**,
 - Cash on Delivery orders with server-side price calculation
 - Order confirmation page, order history, cancel newly placed orders
 - Public order tracking by order number with a status timeline
-- Store locator and contact page
+- Deals page, store locator, about page and contact page
 
 ### Admin (`admin` role only)
+- Logging in as an admin lands on the admin panel; customer shopping, checkout and profile actions are restricted to customer accounts
 - Dashboard with revenue, orders, customers, products, top items and recent orders
 - Product management: create, edit, delete, toggle availability, tags and categories
 - Order management: filter by status and update order status through the fulfilment flow
@@ -206,22 +207,24 @@ Base URL: `/api`
 | POST | `/auth/register` | Public | Create a customer account |
 | POST | `/auth/login` | Public | Log in (sets auth cookie) |
 | POST | `/auth/logout` | Public | Clear auth cookie |
-| GET / PATCH | `/auth/me` | Logged in | Get / update profile |
-| POST | `/auth/me/addresses` | Logged in | Add saved address |
-| DELETE | `/auth/me/addresses/:id` | Logged in | Remove saved address |
+| GET | `/auth/me` | Logged in | Get profile |
+| PATCH | `/auth/me` | Customer | Update profile |
+| POST | `/auth/me/addresses` | Customer | Add saved address |
+| DELETE | `/auth/me/addresses/:addressId` | Customer | Remove saved address |
 | GET | `/products` | Public | List menu items (`category`, `tag`, `search`, `sort`) |
 | GET | `/products/:slug` | Public | Single product |
 | GET | `/categories` | Public | Menu categories |
 | GET | `/stores` | Public | Store list |
 | POST | `/promos/validate` | Public | Validate a promo code for a subtotal |
-| POST | `/orders` | Logged in | Place order (server-calculated totals) |
-| GET | `/orders/mine` | Logged in | Order history |
-| GET | `/orders/:id` | Owner / Admin | Order details |
-| POST | `/orders/:id/cancel` | Owner | Cancel a newly placed order |
+| POST | `/orders` | Customer | Place order (server-calculated totals) |
+| GET | `/orders/mine` | Customer | Order history |
+| GET | `/orders/:id` | Customer (owner) | Order details |
+| POST | `/orders/:id/cancel` | Customer (owner) | Cancel a newly placed order |
 | GET | `/orders/track/:orderNumber` | Public | Track order status |
 | GET | `/admin/stats` | Admin | Dashboard metrics |
 | GET / POST / PUT / DELETE | `/admin/products` | Admin | Manage products |
 | GET | `/admin/orders` | Admin | List all orders (`?status=`) |
+| GET | `/admin/orders/:id` | Admin | Order details |
 | PATCH | `/admin/orders/:id/status` | Admin | Update order status |
 
 ### Order status flow
